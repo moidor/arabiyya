@@ -47,3 +47,10 @@ Le calendrier et le score des quiz sont indicatifs : ils n'attestent pas officie
 - `VERIFIER_MODULES.html` : diagnostic des cours chargés
 
 Licence : non définie à ce stade.
+
+## Renforcement A1/A2 (version 4.2)
+
+- Les 50 unités A1 et les 50 unités A2 existantes ont un atelier supplémentaire de conjugaison, deux scénarios guidés d'interaction, des points de grammaire complémentaires et 550 nouvelles questions en tout.
+- L'entrée « Bilans A1 / A2 » donne accès à dix évaluations progressives, cinq par niveau : chacune comprend un texte original, quatre questions de compréhension écrite, une consigne de rédaction et un rôle oral.
+- Les résultats de lecture sont autocorrigés. Les productions écrites et orales ne sont pas notées automatiquement. La compréhension orale ne peut pas être certifiée à partir de texte lu ou de voix synthétique non vérifiée.
+- La progression se conserve dans le navigateur sous les identifiants des modules préexistants ; les réponses aux bilans sont incluses dans l'export JSON des progrès.
