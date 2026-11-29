@@ -22,3 +22,31 @@
 /* Fin manuelle des modules — version 4.3 */
 .module-done-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;margin-bottom:16px}.module-done-controls .btn{max-width:100%}
 @media(max-width:750px){.module-done-controls{align-items:stretch;flex-direction:column}.module-done-controls .btn{width:100%}}
+
+
+/* Arabiyya v4.4 — clavier arabe virtuel, saisie à la souris et sur écran tactile */
+.arabic-keyboard{width:100%;box-sizing:border-box;border:1px solid var(--edge);border-radius:14px;background:var(--surface);margin:8px 0 18px;padding:12px;box-shadow:0 3px 12px rgba(0,0,0,.035)}
+.arabic-vk-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:var(--ink);font-size:14px}
+.arabic-vk-toggle{cursor:pointer;border:1px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:9px;padding:7px 12px;font:600 12px/1.4 system-ui,sans-serif}
+.arabic-vk-content[hidden]{display:none!important}
+.arabic-vk-row{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:6px 0}
+.arabic-vk-key{appearance:none;user-select:none;touch-action:manipulation;cursor:pointer;min-height:46px;min-width:40px;padding:5px 8px;border:1px solid var(--edge);border-radius:9px;background:var(--bg);color:var(--ink);font:600 25px/1.2 "Noto Naskh Arabic","Amiri",Tahoma,serif;transition:background .12s,transform .12s}
+.arabic-vk-key:hover{background:var(--light)}
+.arabic-vk-key:active{transform:translateY(1px);background:var(--edge)}
+.arabic-vk-key:focus-visible,.arabic-vk-toggle:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
+.arabic-vk-mark{min-width:60px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:4px}
+.arabic-vk-symbol{font:600 28px/1.1 "Noto Naskh Arabic","Amiri",Tahoma,serif}
+.arabic-vk-mark small{font:500 10px/1.2 system-ui,sans-serif;white-space:nowrap}
+.arabic-vk-control{font:600 14px/1.3 system-ui,sans-serif;padding:10px 13px;min-width:72px}
+.arabic-vk-hint{font:400 12px/1.5 system-ui,sans-serif;color:var(--muted);margin:9px 0 6px}
+.arabic-vk-actions{border-top:1px solid var(--edge);padding-top:8px;margin-top:10px}
+@media(max-width:750px){
+ .arabic-keyboard{padding:8px;margin-top:6px;border-radius:11px}
+ .arabic-vk-row{gap:4px;margin:5px 0}
+ .arabic-vk-key{min-width:37px;min-height:42px;padding:5px;font-size:23px}
+ .arabic-vk-mark{min-width:55px;padding:4px}
+ .arabic-vk-symbol{font-size:25px}
+ .arabic-vk-control{font-size:13px;min-width:65px;padding:9px}
+}
+@media(prefers-reduced-motion:reduce){.arabic-vk-key{transition:none}}
+

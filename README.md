@@ -60,3 +60,11 @@ Licence : non définie à ce stade.
 Chaque module comporte **Marquer comme terminé** / **Terminé — annuler**. Le tableau de bord additionne les modules terminés manuellement ou avec quiz réussi à 80 %, et indique séparément combien de quiz ont été validés. La fin manuelle ne vaut pas certification CECRL.
 
 Les changements d'écran alimentent l'historique du navigateur : le bouton Précédent de la souris ou du navigateur revient à l'écran précédent. Les données restent locales et sont exportées avec le JSON des progrès.
+
+## Saisie arabe à la souris (version 4.4)
+
+Un **clavier arabe virtuel** est disponible sous toutes les zones de saisie arabe des leçons et des évaluations : rédactions A1/A2, simulations B1 et réponses libres des quiz. Il suffit de cliquer sur les lettres, les variantes de hamza ou les signes de vocalisation pour les insérer à la position du curseur.
+
+Les signes comprennent la fatḥa (َ), la kasra (ِ), la ḍamma (ُ), le sukūn (ْ), la shadda (ّ), les trois tanwīn (ً ٍ ٌ) et l'alif suscrit (ٰ). Pour vocaliser, cliquer après la consonne puis sur le signe ; un mot peut comporter plusieurs signes combinés.
+
+Des boutons **Espace**, **Effacer**, **Ligne** (rédactions) et les signes de ponctuation sont inclus. Cliquer sur **Masquer** réduit le clavier. La saisie déclenche le mécanisme normal d'enregistrement local des textes, sans stockage externe et sans modification de la sauvegarde existante.
