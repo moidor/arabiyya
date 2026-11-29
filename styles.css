@@ -18,3 +18,7 @@
 #pratique-active .arabic-lg{font-size:calc(26px * var(--arabic-scale));line-height:1.7}
 #pratique-active .small-table th,#pratique-active .small-table td{padding:10px 9px;min-width:96px}
 #pratique-active .grammar-point{border-top:1px solid var(--edge);margin-top:14px;padding-top:16px}
+
+/* Fin manuelle des modules — version 4.3 */
+.module-done-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;margin-bottom:16px}.module-done-controls .btn{max-width:100%}
+@media(max-width:750px){.module-done-controls{align-items:stretch;flex-direction:column}.module-done-controls .btn{width:100%}}

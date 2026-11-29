@@ -45,8 +45,8 @@ function b1ExamDetail(x){
  <section class="card mt-20"><h2>4. Grille de relecture (auto-évaluation uniquement)</h2><p class="small-muted">Coche seulement les compétences que tu estimes avoir montrées. Cette auto-évaluation n'est pas une notation CECRL.</p>${x.criteria.map((c,i)=>`<label class="session-item"><input type="checkbox" data-b1-self="${i}" ${marked[i]?'checked':''}/><span>${esc(c)}</span></label>`).join('')}<div class="notice mt-20"><strong>Compréhension orale :</strong> non évaluée dans cette simulation. Un entraînement B1 valide doit inclure des dialogues et annonces enregistrés avec des voix fiables, puis une interaction avec un interlocuteur qualifié.</div></section>`;
 }
 function b1HandleClick(target,e){
- if(target.dataset.b1ExamOpen){b1ActiveExam=target.dataset.b1ExamOpen;render();window.scrollTo(0,0);return true;}
- if(target.dataset.b1Back){b1ActiveExam=null;render();return true;}
+ if(target.dataset.b1ExamOpen){b1ActiveExam=target.dataset.b1ExamOpen;render();pushRoute();window.scrollTo(0,0);return true;}
+ if(target.dataset.b1Back){b1ActiveExam=null;render();pushRoute();return true;}
  if(target.dataset.b1Checkreading){
   b1GetState();const x=b1ExamById(b1ActiveExam);if(!x)return true;
   const a=state.b1Answers[x.id]||{};const answered=x.reading.filter((_,i)=>a[i]!==undefined).length;

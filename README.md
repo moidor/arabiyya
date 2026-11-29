@@ -54,3 +54,9 @@ Licence : non définie à ce stade.
 - L'entrée « Bilans A1 / A2 » donne accès à dix évaluations progressives, cinq par niveau : chacune comprend un texte original, quatre questions de compréhension écrite, une consigne de rédaction et un rôle oral.
 - Les résultats de lecture sont autocorrigés. Les productions écrites et orales ne sont pas notées automatiquement. La compréhension orale ne peut pas être certifiée à partir de texte lu ou de voix synthétique non vérifiée.
 - La progression se conserve dans le navigateur sous les identifiants des modules préexistants ; les réponses aux bilans sont incluses dans l'export JSON des progrès.
+
+## Suivi manuel et historique (version 4.3)
+
+Chaque module comporte **Marquer comme terminé** / **Terminé — annuler**. Le tableau de bord additionne les modules terminés manuellement ou avec quiz réussi à 80 %, et indique séparément combien de quiz ont été validés. La fin manuelle ne vaut pas certification CECRL.
+
+Les changements d'écran alimentent l'historique du navigateur : le bouton Précédent de la souris ou du navigateur revient à l'écran précédent. Les données restent locales et sont exportées avec le JSON des progrès.
