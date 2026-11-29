@@ -1,6 +1,6 @@
 # Arabiyya — application d'apprentissage de l'arabe
 
-Application progressive en français pour étudier l'arabe littéraire moderne (fuṣḥā), avec des aperçus du levantin (libano-syrien). Version 2.2 : 36 modules (12 A2, 12 B1 et 12 B2), exercices, conjugaisons, vocabulaire et révisions.
+Application progressive en français pour étudier l'arabe littéraire moderne (fuṣḥā), avec des aperçus du levantin (libano-syrien). Version 4.1 : 229 modules (dont 29 unités B1 intensives supplémentaires ; 200 unités précédentes conservées) (12 A2, 12 B1 et 12 B2), exercices, conjugaisons, vocabulaire et révisions.
 
 ## Utiliser l'application
 
@@ -12,7 +12,7 @@ Application progressive en français pour étudier l'arabe littéraire moderne (
 
 Dans **Settings → Pages** du dépôt, sélectionner **GitHub Actions** comme source. Le workflow `.github/workflows/deploy.yml` prépare et publie automatiquement le site à chaque commit sur `main`. Suivre l’état dans l’onglet **Actions**.
 
-## Lecture audio en arabe (version 2.2)
+## Lecture audio en arabe (fonction toujours dépendante du système)
 
 Dans **Réglages → Lecture audio en arabe**, cliquer sur **Actualiser les voix**, sélectionner une voix si elle est disponible, puis sur **Tester la voix arabe**.
 
@@ -21,6 +21,14 @@ Dans **Réglages → Lecture audio en arabe**, cliquer sur **Actualiser les voix
 - Sur Windows, vérifier les langues et composants vocaux dans **Paramètres → Heure et langue**.
 - Le résultat dépend des voix installées et du navigateur. Arabiyya 2.2 ne contient pas encore d’enregistrements humains ni de serveur de synthèse vocale.
 - Après une mise à jour, recharger le site si l’ancienne interface reste en cache.
+
+## Préparation B1 / LILATE — entraînement non officiel
+
+L'onglet **Préparation B1** donne accès à 29 situations supplémentaires, à quatre simulations de lecture (16 questions autocorrigées), à la rédaction personnelle et à un exercice d'interaction orale avec enregistrement local temporaire si le microphone est autorisé.
+
+**Important :** les résultats des QCM ne constituent pas une évaluation du niveau CECRL. Les rédactions ne sont pas automatiquement corrigées et les enregistrements ne sont ni transcrits ni notés. Pour préparer sérieusement le LILATE, ajouter une compréhension de documents sonores authentiques et des échanges notés par un enseignant/examinateur.
+
+La fonction **Exporter mes progrès** sauvegarde les résultats des quiz et les brouillons des simulations, mais **pas** les enregistrements audio qui doivent être téléchargés manuellement.
 
 ## Suivi de progression
 
