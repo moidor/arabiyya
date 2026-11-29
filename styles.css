@@ -50,3 +50,22 @@
 }
 @media(prefers-reduced-motion:reduce){.arabic-vk-key{transition:none}}
 
+
+/* Arabiyya — dictionnaire personnel v4.5 */
+.dictionary-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.dictionary-filters label{display:flex;flex-direction:column;gap:6px;font-weight:650;font-size:13px}
+.dictionary-filters select{border:1px solid var(--edge);border-radius:9px;padding:10px;background:var(--bg);color:var(--ink);font-size:14px;max-width:100%}
+.dictionary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.dictionary-card{border:1px solid var(--edge);background:var(--surface);padding:16px;border-radius:13px;overflow-wrap:anywhere}
+.dictionary-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.dictionary-arabic{font:600 calc(31px * var(--arabic-scale))/1.8 "Noto Naskh Arabic","Amiri",Tahoma,serif;text-align:right;padding:4px 0}
+.dictionary-fr{font-size:15px}
+.dictionary-fields{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dictionary-field{border:1px solid var(--edge);background:var(--bg);border-radius:10px;padding:7px 12px;display:flex;flex-direction:column;gap:2px;min-width:80px;font-size:22px}
+.dictionary-field small{font:500 11px/1.4 system-ui,sans-serif;color:var(--muted)}
+.dictionary-meta{font-size:12px;color:var(--muted)}
+.dictionary-source{color:var(--muted);font-size:11px;margin-top:12px}
+.dictionary-see-lesson{margin-top:10px;padding:5px 0}
+.dictionary-result-count{font-size:13px;color:var(--muted);margin-top:18px}
+.dictionary-pager{display:flex;align-items:center;justify-content:center;gap:18px;padding:22px 0}
+@media(max-width:750px){.dictionary-grid{grid-template-columns:1fr}.dictionary-filters{grid-template-columns:1fr}.dictionary-arabic{font-size:calc(29px * var(--arabic-scale))}}

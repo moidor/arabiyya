@@ -68,3 +68,9 @@ Un **clavier arabe virtuel** est disponible sous toutes les zones de saisie arab
 Les signes comprennent la fatḥa (َ), la kasra (ِ), la ḍamma (ُ), le sukūn (ْ), la shadda (ّ), les trois tanwīn (ً ٍ ٌ) et l'alif suscrit (ٰ). Pour vocaliser, cliquer après la consonne puis sur le signe ; un mot peut comporter plusieurs signes combinés.
 
 Des boutons **Espace**, **Effacer**, **Ligne** (rédactions) et les signes de ponctuation sont inclus. Cliquer sur **Masquer** réduit le clavier. La saisie déclenche le mécanisme normal d'enregistrement local des textes, sans stockage externe et sans modification de la sauvegarde existante.
+
+## Dictionnaire Arabiyya (version 4.5)
+
+L'onglet **Dictionnaire** permet de chercher par mot arabe (avec ou sans voyelles), traduction française, classe grammaticale et niveau. Il regroupe les mots et verbes des 229 cours existants (avec leurs maṣdar), les noms dotés d'un pluriel explicite et des compléments sur les couleurs et les mois.
+
+**Provenance des données** : « Cours Arabiyya » désigne les éléments tirés des modules existants ; « Complément ... reconstitué, non transcrit » désigne des entrées ajoutées pour les thèmes de conversations anciennes connus par récapitulatifs. Les anciennes conversations et leurs documents Word n'ont pas pu être récupérés intégralement : l'application ne présente pas ces reconstitutions comme une copie exacte des tableaux originaux. Les pluriels de couleurs sont rares ou contextuels ; les formes doivent être enseignées avec les accords.
