@@ -74,3 +74,7 @@ Des boutons **Espace**, **Effacer**, **Ligne** (rédactions) et les signes de po
 L'onglet **Dictionnaire** permet de chercher par mot arabe (avec ou sans voyelles), traduction française, classe grammaticale et niveau. Il regroupe les mots et verbes des 229 cours existants (avec leurs maṣdar), les noms dotés d'un pluriel explicite et des compléments sur les couleurs et les mois.
 
 **Provenance des données** : « Cours Arabiyya » désigne les éléments tirés des modules existants ; « Complément ... reconstitué, non transcrit » désigne des entrées ajoutées pour les thèmes de conversations anciennes connus par récapitulatifs. Les anciennes conversations et leurs documents Word n'ont pas pu être récupérés intégralement : l'application ne présente pas ces reconstitutions comme une copie exacte des tableaux originaux. Les pluriels de couleurs sont rares ou contextuels ; les formes doivent être enseignées avec les accords.
+
+### Ancien tableau de substantifs (version 4.5.1)
+
+Le filtre **Source → Ancien tableau** affiche les 58 fiches issues de l’extrait retrouvé. Les doublons sont regroupés et les graphies ont été revues. Les fiches déjà issues des cours conservent leur lien vers le module. Cet extrait ne restitue pas les parties manquantes du tableau.

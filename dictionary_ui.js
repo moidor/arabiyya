@@ -1,9 +1,6 @@
 
-/* Arabiyya — interface du dictionnaire de travail.
- * Contenu des cours = attesté dans Arabiyya.
- * Compléments = reconstruits, ne prétendent pas reprendre les listes de chats.
- */
-let dictQuery="",dictType="all",dictLevel="all",dictPage=0;
+/* Arabiyya — interface du dictionnaire. */
+let dictQuery="",dictType="all",dictLevel="all",dictSource="all",dictPage=0;
 const DICT_PAGE_SIZE=48;
 function dictCandidates(){
  const full=window.ARABIYYA_DICTIONARY||[];
@@ -11,8 +8,9 @@ function dictCandidates(){
  return full.filter(e=>{
   if(dictType!=="all"&&e.type!==dictType)return false;
   if(dictLevel!=="all"&&!e.levels.includes(dictLevel))return false;
+  if(dictSource==="archive"&&!e.sourceLabels.includes(DICT_ARCHIVE_SOURCE))return false;
   if(!search)return true;
-  const terms=[e.ar,e.fr,e.plural,e.feminine,e.pluralM,e.pluralF,e.past,e.present,e.masdar,...(e.sourceLabels||[])].filter(Boolean).join(" ");
+  const terms=[e.ar,e.fr,e.archiveGloss,e.plural,e.pluralAlt,e.feminine,e.pluralM,e.pluralF,e.past,e.present,e.masdar,...(e.sourceLabels||[])].filter(Boolean).join(" ");
   return dictSearchKey(terms).includes(search);
  });
 }
@@ -25,7 +23,7 @@ function dictField(label,value){
 function dictCard(e){
  const infos=[];
  if(e.gender)infos.push(`<span class="dictionary-meta">${esc(e.gender)}</span>`);
- if(e.type==="noun")infos.push(dictField("Pluriel",e.plural));
+ if(e.type==="noun")infos.push(dictField("Pluriel",e.plural),e.pluralAlt&&e.pluralAlt!==e.plural?dictField("Autre pluriel",e.pluralAlt):"");
  if(e.type==="verb"){
   infos.push(dictField("Inaccompli",e.present),dictField("Maṣdar",e.masdar));
  }
@@ -59,19 +57,21 @@ function dictionaryPage(){
  const d=window.ARABIYYA_DICTIONARY||[],counts={};
  for(const e of d)counts[e.type]=(counts[e.type]||0)+1;
  return `<div class="section-heading" style="margin-top:0"><div><div class="eyebrow">Lexique personnel · Arabe littéraire vocalisé</div>
- <h1>Dictionnaire Arabiyya</h1><p class="muted">${d.length} entrées extraites des cours ou ajoutées comme compléments. Recherche en arabe sans avoir à taper les voyelles, ou en français.</p></div></div>
- <div class="notice"><strong>Origine des mots :</strong> 📚 « Cours Arabiyya » signifie extrait du catalogue existant ; ✍️ « Complément reconstitué » signifie ajouté pour enrichir un thème retrouvé dans les anciens échanges. Les tableaux originaux des anciens chats n'ont pas tous pu être récupérés, et cette section n'est pas une transcription de ces tableaux. Certaines formes rares ou dialectales demandent confirmation en contexte.</div>
+ <h1>Dictionnaire Arabiyya</h1><p class="muted">${d.length} entrées tirées des cours, d’un ancien tableau ou de compléments. Recherche en arabe sans avoir à taper les voyelles, ou en français.</p></div></div>
+ <div class="notice"><strong>Origine des mots :</strong> 📚 « Cours Arabiyya » signifie extrait du catalogue existant ; ✍️ « Complément reconstitué » signifie ajouté pour enrichir un thème retrouvé dans les anciens échanges. « Ancien tableau » signale les noms et pluriels de l’extrait retrouvé, revus et dédoublonnés. La partie manquante n’a pas été reconstituée.</div>
  <div class="card mt-20"><label for="dictSearch">Rechercher un mot ou une traduction</label>
  <input type="search" id="dictSearch" class="answer-input" placeholder="Ex. livre, école, كِتَابٌ, يَكْتُبُ..." value="${esc(dictQuery)}" autocomplete="off" />
  <div class="dictionary-filters">
  <label>Catégorie<select id="dictType">${dictTypes().map(([value,label])=>`<option value="${value}" ${dictType===value?"selected":""}>${label}${value==="all"?"":` (${counts[value]||0})`}</option>`).join("")}</select></label>
  <label>Niveau<select id="dictLevel">${["all","A1","A2","B1","B2","Compléments"].map(level=>`<option value="${level}" ${dictLevel===level?"selected":""}>${level==="all"?"Tous les niveaux":level}</option>`).join("")}</select></label>
+ <label>Source<select id="dictSource"><option value="all" ${dictSource==="all"?"selected":""}>Toutes les sources</option><option value="archive" ${dictSource==="archive"?"selected":""}>Ancien tableau</option></select></label>
  </div></div>
  <div id="dictResults">${dictResults()}</div>`;
 }
 function dictionaryHandleInput(e){
  if(e.target.id==="dictSearch"){dictQuery=e.target.value;dictPage=0;const el=document.getElementById("dictResults");if(el)el.innerHTML=dictResults();return true;}
  if(e.target.id==="dictType"){dictType=e.target.value;dictPage=0;const el=document.getElementById("dictResults");if(el)el.innerHTML=dictResults();return true;}
+ if(e.target.id==="dictSource"){dictSource=e.target.value;dictPage=0;const el=document.getElementById("dictResults");if(el)el.innerHTML=dictResults();return true;}
  if(e.target.id==="dictLevel"){dictLevel=e.target.value;dictPage=0;const el=document.getElementById("dictResults");if(el)el.innerHTML=dictResults();return true;}
  return false;
 }

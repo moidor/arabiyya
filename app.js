@@ -1,6 +1,6 @@
 const KEY='arabiyya-progress-v1';
 const app=document.getElementById('app');
-document.title='Arabiyya 4.5 — clavier arabe vocalisé, parcours A1 à B2';
+document.title='Arabiyya 4.5.1 — clavier arabe vocalisé, parcours A1 à B2';
 const DEFAULT=()=>({completed:{},manualDone:{},xp:0,days:{},cards:{},study:{},writings:{},attempts:{},settings:{arabicScale:1,dark:false}});
 let state=readStore();
 let view='home',lessonID=null,quiz=null,review=null,installPrompt=null,voiceWarned=false;
@@ -199,7 +199,7 @@ app.addEventListener('input',e=>{if(typeof b1HandleInput==='function'&&b1HandleI
 app.addEventListener('change',async e=>{if(typeof b1HandleInput==='function'&&b1HandleInput(e))return;if(foundationHandleInput(e))return;if(dictionaryHandleInput(e))return;if(e.target.dataset.studyStep!==undefined){const id=e.target.dataset.studyLesson;state.study[id]=state.study[id]||{steps:{}};state.study[id].steps[e.target.dataset.studyStep]=e.target.checked;recordActivity();save();return;}if(e.target.id==='arabic-voice'){state.settings.voiceId=e.target.value;save();return;}if(e.target.id==='dark-toggle'){state.settings.dark=e.target.checked;save();render();}else if(e.target.id==='importFile'){let f=e.target.files?.[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.app!=='Arabiyya'||obj.version!==1||!obj.data||typeof obj.data!=='object'||!obj.data.completed||!obj.data.cards||!obj.data.days)throw Error('Format non reconnu');if(!confirm('Remplacer la progression de cet appareil par celle du fichier ?'))return;state={...DEFAULT(),...obj.data,settings:{...DEFAULT().settings,...obj.data.settings}};save();navigate('home');alert('Progression importée.');}catch(err){alert(`Impossible d’importer : ${err.message}`);}}});
 app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target?.dataset?.revealreview){e.preventDefault();e.target.click();}});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(view==='settings')render();});
-if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?build=4.5').catch(console.warn));}
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?build=4.5.1').catch(console.warn));}
 if (typeof lessons === 'undefined' || !Array.isArray(lessons) || lessons.length < 86 || !lessons.every(l=>l.month && l.sessions && l.dialogue)) {
   app.innerHTML = `<main style="max-width:800px;margin:4rem auto;padding:2rem;font-family:system-ui"><h1>Le nouveau catalogue n’est pas encore chargé</h1><p>Arabiyya attend au moins 86 modules A1 à B2, mais le navigateur a reçu ${typeof lessons==='undefined'?'aucun fichier courses.js':lessons.length+' module(s)'}.</p><p>Vérifie que le fichier <strong>courses.js</strong> du catalogue mis à jour a été extrait <strong>dans le même dossier que index.html</strong>. Puis recharge avec <strong>Ctrl + Maj + R</strong>, ou ouvre <a href="./index.html?version=3.0">la version actualisée</a>.</p><p><a href="./VERIFIER_MODULES.html">Vérifier mes modules</a></p></main>`;
 } else render();
